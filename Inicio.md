@@ -30,16 +30,3 @@ pip3 install pyserial pypng
  
   ### Opciones 3: ![img1](https://i0.wp.com/www.antonsmindstorms.com/wp-content/uploads/2021/11/IMG_2030-scaled.jpeg?resize=1024%2C768&ssl=1)
   - Si no quieres cortar y soldar algunos cables, tambien puedes usar el **_Distance Sensor Breakout Board_**. Simplemente utiliza cuatro cables hacia los pines establecidos. Tiene algunas desventajas, desde mi punto de vista para una perfomance más estable puedes utilizar el **_Convertidor 3v3_**, la opción 2.
-
-## Instalación en Lego Spike
-- **De momento HuskyLens solo es compatible en la versión _2.0.8_ de Lego Spike Prime, si quieres volver a esa versión descarga el archivo [Instalador Spike 2.0.8]().**
-1. Crea un proyecto en Lego llamado SPIKEInstaller.
-2. Pega el script de [SPIKEInstaller](https://github.com/IITADiegoCABJ/HuskyLens-Spike/blob/main/Libreria/SpikeInstaller.py)
-3. Una vez que lo ejecutes y se instale correctamente en el hub, borra ese proyecto.
-4. Crea uno nuevo con el nombre que más te guste.
-5. Pega el codigo de [SPIKE-Example](https://github.com/IITADiegoCABJ/HuskyLens-Spike/blob/main/Libreria/Spike-Example.py).
-
-## Configuración Software de HuskyLens
-- Para utilizar los diversos funcionamientos que tiene esta camara inteligente artificial debes conocer las clases.
-- La camara permite cargar, reconocer, leer todo tipo de objeto. Pero debes especificar que vas a usar en tu codigo.
-- Para más información de esto ve a [Ejemplos de clases](https://github.com/IITADiegoCABJ/HuskyLens-Spike/tree/main/Ejemplo-Clases)

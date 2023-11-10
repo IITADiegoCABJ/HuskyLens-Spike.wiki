@@ -1,3 +1,5 @@
+The background color is `#ffffff` for light mode and `#000000` for dark mode.
+
 # Block Recognition
 ```
 #from spike import PrimeHub, LightMatrix, Button, StatusLight, ForceSensor, MotionSensor, Speaker, ColorSensor, App, DistanceSensor, , MotorPair

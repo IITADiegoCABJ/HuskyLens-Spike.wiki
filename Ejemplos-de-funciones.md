@@ -1,4 +1,3 @@
-The background color is `#RRGGBB` for light mode and `#0969DA` for dark mode.
 
 # Block Recognition
 ```

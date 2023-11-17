@@ -475,4 +475,4 @@ while True:
 
 ```
 
-# Color Tracking
+# Color Recognition

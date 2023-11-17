@@ -18,6 +18,7 @@ Una camara de inteligencia artificial con diversos modos de funcionamientos.
 pip3 install pyserial pypng
   ```
 
+
 ## Configuración Hardware de HuskyLens
 - Debes hacer una conexión mediante pines para conectar la Huskylens a SpikePrime. Hay dos opciones sin un convertidor dc-dc y otro con un convertidor. La Husky 3v3 en su fuente de alimentación y los cables RX y TX conectados. La camara es resistente a 5 volteos, pero la comunicación se encuentra obstaculizada. Ya que no tenia un regulador fijo 3v3, asi que puedes usar un convertir más grande pero sintonizable.
 
@@ -30,3 +31,19 @@ pip3 install pyserial pypng
  
   ### Opciones 3: ![img1](https://i0.wp.com/www.antonsmindstorms.com/wp-content/uploads/2021/11/IMG_2030-scaled.jpeg?resize=1024%2C768&ssl=1)
   - Si no quieres cortar y soldar algunos cables, tambien puedes usar el **_Distance Sensor Breakout Board_**. Simplemente utiliza cuatro cables hacia los pines establecidos. Tiene algunas desventajas, desde mi punto de vista para una perfomance más estable puedes utilizar el **_Convertidor 3v3_**, la opción 2.
+
+
+## Información del HUB
+A la hora de querer utilizar esta cámara debemos hacer un Downgrade de firmware en caso de que tu HUB este en la ultima versión estable.
+- El puerto al que debe ir conectado la cámara es al puerto F. Desconozco el porque, pero el resto de puertos parece que no vuelve la información a cámara por lo que entra a un ciclo sin fin de errores.
+  
+  ### Hub Downgrade
+     Para realizar este proceso puedes optar por dos maneras:
+
+**1**: [PyBricks](https://code.pybricks.com/), aqui debes buscar la opción que dice Install Firmware y te guiara unos pasos para resetear el firmware. Despues de esto debes usar la [DownGrade Tool Lego](https://spikelegacy.legoeducation.com/hubdowngrade/#step-1), de la misma manera habra otra guia. Finalmente debes actualizar el hub en tu aplicación Spike 2.0.8
+
+**2**: Puedes ir directamente a hacer la [DownGrade Tool Lego](https://spikelegacy.legoeducation.com/hubdowngrade/#step-1), pero este demorara un poco más por lo que esta herramienta no es estable.
+
+**El problema más común que suele pasar que cuando quieres seleccionar el dipositivo, no figura en el panel de opciones. Esto suele pasar porque el HUB a ser un dipositivo desconocido para nuestro equipo, tendremos que actualizar los drivers del USB, para hacer esto puedes seguir los pasos de instrucción en la pagina de PyBricks en la instalación de su Firmware**
+
+![dc-dc](https://github.com/IITADiegoCABJ/HuskyLens-Spike/blob/main/Screenshot%202023-11-17%20192142.png)

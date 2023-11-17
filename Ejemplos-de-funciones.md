@@ -11,7 +11,11 @@ import hub
 import time
 import sys, os
 
+# Las proximas 400 lineas, son la configuración de la camara, te recomiendo que si no sabes mucho de esto 
+# no las modifiques podrias formular un error.
+
 commandHeaderAndAddress = "55AA11"
+# En esta parte se importan los algoritmos de las funciones.
 algorithmsByteID = {
     "ALGORITHM_OBJECT_TRACKING": "0100",
     "ALGORITHM_FACE_RECOGNITION": "0000",
@@ -23,6 +27,8 @@ algorithmsByteID = {
     "ALGORITHM_QR_CODE_RECOGNITION" : "0700",
     "ALGORITHM_BARCODE_RECOGNITION":"0800",
 }
+
+# Funciones obligatorias de la camara. 
 
 class Arrow:
     def __init__(self, xTail, yTail , xHead , yHead, ID):
@@ -419,25 +425,31 @@ class HuskyLensCamera:
             return []
 
 # Programa Principal
-distancia = DistanceSensor("D")
 primeHub = PrimeHub()
 display = LightMatrix()
 motor = Motor("B")
 
-distancia.light_up_all()
-dist_cm = distancia.get_distance_cm()
 
+# Esta información es muy importante que la edites.
+# hub.port.F | Debes siempre conectar la camara al puerto F
+# baudrate | Esto depende de la configuración de tu camara te recomiendo 9600 que es la más estable.
+# debug=false | No cambies esta configuración
 
 huskyLens = HuskyLensCamera(hub.port.F, baudrate = 9600, debug= False)
+
+# Esta parte te indicara si la camara inica correctamente, con un emotico por encima del hub.
 
 if (huskyLens.knock()=="OK"):
     display.show_image("HAPPY")
 else:
     display.show_image("SAD")
 
-
+# En esta parte indicaras que algoritmos usaras, en este complejo estamos usando el OBJET tracking.
 huskyLens.algorithm("ALGORITHM_OBJECT_TRACKING")
-huskyLens.setCustomName("<Objeto>", 1)
+#huksyLens.algorithm("ALGORITHM_COLOR_TRACKING")
+
+# Esto sirve para personalizar el nombre del objeto que aprendio tu camara.
+huskyLens.setCustomName("Bloque", 1)
 
 def sign(n):
     if n:
@@ -445,23 +457,21 @@ def sign(n):
     else:
         return n
 
-# while True:
-#     blocks = huskyLens.getBlocksByID(1)
 
-
-# if blocks == 1:
-#     display.show_image("HOUSE")
-
-
-while True: 
-    motor.start(100)
+# Este ciclo lo que hace es que al detectar el bloque cambiara el emote del HUB, y si no, no mostrara nada.
+while True:
     blocks = huskyLens.getBlocksByID(1)
-    
-    if len(blocks)>0:
+
+# Detecta el Bloque
+    if len(blocks)>0: # La función len lo que hace es buscar un parametro dentro de una lista.
+
         block = blocks[0]
         display.show_image("HOUSE")
 
-    else: 
+# No Detecta el bloque
+    else:
         display.off()
-    
+
+
+
 ```

@@ -427,7 +427,6 @@ class HuskyLensCamera:
 # Programa Principal
 primeHub = PrimeHub()
 display = LightMatrix()
-motor = Motor("B")
 
 
 # Esta información es muy importante que la edites.

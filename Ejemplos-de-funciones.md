@@ -934,4 +934,29 @@ def sign(n):
         return n
 
 
+
+while True:
+    # Aqui se debe crear una variable y llamar a los bloques solicitando por su ID propio.
+    rojo = huskyLens.getBlocksByID(1)
+    verde = huskyLens.getBlocksByID(2)
+    Amarillo = huskyLens.getBlocksByID(3)
+    # A través de aca haremos una colección de todas las IDS coleccionadas.
+    huskyLens.getBlocksByID
+
+    if len(rojo) >= 1: 
+        # Len se encarga de hacer la busqueda de la cantidad variada de IDS que se encuentren.
+        # >= 1 o otro numero, esta solicitando cuantos colores en este caso se muestren para realizar
+        # una acción en particular. 
+        display.show_image("UMBRELLA")
+
+    elif len(verde) >= 1: 
+        display.show_image("HOUSE")
+
+    elif len(Amarillo) >= 1:
+        display.show_image("ANGRY")
+
+    # Si no detecta ningúna ID recurrira a esto:
+    else:
+        display.show_image("GHOST")
+
 ```

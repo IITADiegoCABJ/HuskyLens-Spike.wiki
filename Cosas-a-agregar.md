@@ -16,4 +16,6 @@
 
 * Investigar sobre el consumo de energia de esta camara. Si se puede apagar las luces del frente o apagar la pantalla para ahorrar energia.
 
+* Apartado explicando con nuestras propias palabras en que nos ayudarían en las competiciones generales de robótica.
+
 * Comparación frente a las otras visiones artificiales como OpenCV o Yolo.

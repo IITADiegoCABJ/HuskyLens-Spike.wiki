@@ -1,17 +1,19 @@
-. Como detectar la distancia de un objeto para diferenciar cual está más cerca.
+# Importante
 
-. ¿Cuál es el protocolo de comunicación que usa? (Protocolo de HuskyLens-Arduino)
+* Como detectar la distancia de un objeto para diferenciar cual está más cerca.
 
-. Ventajas y desventajas.
+* ¿Cuál es el protocolo de comunicación que usa? (Protocolo de HuskyLens-Arduino)
 
-. Velocidad de recibimiento y envió de datos indexados.
+* Ventajas y desventajas.
 
-. Ordenar la wiki del GitHub.
+* Velocidad de recibimiento y envió de datos indexados.
 
-. Enfocar las funciones a los trabajos que haríamos en la WRO.
+* Ordenar la wiki del GitHub.
 
-. Trabajar el reconocimiento de objetos mediante la tarjeta microSD, que puede incluir hasta 1000 de fotos para detectar algún objeto de forma correcta.
+* Enfocar las funciones a los trabajos que haríamos en la WRO.
 
-. Investigar sobre el consumo de energia de esta camara. Si se puede apagar las luces del frente o apagar la pantalla para ahorrar energia.
+* Trabajar el reconocimiento de objetos mediante la tarjeta microSD, que puede incluir hasta 1000 de fotos para detectar algún objeto de forma correcta.
 
-. Comparación frente a las otras visiones artificiales como OpenCV o Yolo.
+* Investigar sobre el consumo de energia de esta camara. Si se puede apagar las luces del frente o apagar la pantalla para ahorrar energia.
+
+* Comparación frente a las otras visiones artificiales como OpenCV o Yolo.

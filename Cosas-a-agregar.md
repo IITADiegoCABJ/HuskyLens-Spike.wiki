@@ -1,3 +1,9 @@
+
+
+
+# Protocolo HuskyLens
+
+
 # Velocidad de envío de datos. 
 HuskyLens puede variar dependiendo de varios factores, como la complejidad de la escena, la cantidad de objetos a detectar, la iluminación, entre otros para detectar un objeto. A pesar de esto hace una lectura cada 10ms para percibir si aparece un objeto en la pantalla lo más rápido posible.
 
@@ -49,7 +55,6 @@ Para poder cambiar los baudrates por segundo debemos configurar propiamente toda
 
 * Como detectar la distancia de un objeto para diferenciar cual está más cerca.
 
-* ¿Cuál es el protocolo de comunicación que usa? (Protocolo de HuskyLens-Arduino)
 
 * Ventajas y desventajas.
 

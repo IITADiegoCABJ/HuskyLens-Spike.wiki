@@ -520,26 +520,74 @@ Para poder cambiar los baudrates por segundo debemos configurar propiamente toda
             
         **Nuevo Protocolo:**
 
+# ¿Como la cámara puede saber que objeto está más cerca que el otro?
+Principalmente no hay eje z, para saber la profundidad de la cámara, tampoco hay una forma de obtener el ángulo de visión que tiene la HL por lo que no podemos hacer una triangulación para obtener la profundidad. Finalmente, la única opción que nos queda es medir mediante la altura del objeto.
 
+```
+  Height Profundity
+     class Block:
+           Members:
+                x => (Integer) x coordinate of the center of the square 
+  		y => (Integer) y coordinate of the center of the square 
+  		width  =>  (Integer) width of the square
+  		height =>  (Integer) height of the square
+  		ID => (Integer) Objects ID (if not learned, ID is 0)
+  		learned => (Boolean) True  if the object is learned
+  		type => "BLOCK"
+```
+ 
 
+Lo que vamos a usar es **height** que representa la altura del cuadro que remarca la Husky Lens cuando el objeto es visible en la pantalla. Para ello deberemos usar un poco de cálculos matemáticos para hacer la diferencia de profundidad de distancia.
 
+**Ejemplo:**
 
+```
+while True:
+    # Aqui se debe crear una variable y llamar a los bloques solicitando por su ID propio.
+    cara1 = huskyLens.getBlocksByID(1)
+    cara2 = huskyLens.getBlocksByID(2)
 
-* Como detectar la distancia de un objeto para diferenciar cual está más cerca.
+    # Obtiene la altura de los objetos
+    distancia1 = cara1[0].height if len(cara1) == 1 else None 
+    distancia2 = cara2[0].height if len(cara2) == 1 else None
 
+    # Len se encarga de hacer la busqueda de la cantidad variada de IDS que se encuentren.
+    # == 1, basicamente dice que si encuentra esa cara aprendida va a hacer una acción en particular. 
+    
+    if distancia1 is not None and (distancia2 is None or distancia1 > distancia2):
+        display.show_image("ANGRY")
+    elif distancia2 is not None and (distancia1 is None or distancia2 > distancia1):
+        display.show_image("UMBRELLA")
+    
+    # En caso de que no encuentre ninguna cara aprendida dentro del sistema devolvera lo siguiente:
+    else: 
+        display.show_image("GHOST")
+```
 
+# Consumo de energía de la cámara.
+Esto depende principalmente del consumo de energía es por lo general es 3.3V o 5.0V en el modo de reconocimiento facial, con un brillo del 80% y la otra luz apagada. 
+
+### Como puedo ahorrar energía?
+**Luces LED:** Se la puede configurar en el menú principal de HuskyLens, donde puedes cambiar el valor a encendido o apagado.
+
+**Brillo de las Luces LED:** El valor del brillo varia de 1 a 100, también lo puedes cambiar en el menú de configuración de la HuskyLens.
+
+**Luz RGB:** Se puede configurar para que esté encendida o apagada igual que las luces LED a partir del menú principal de la HuskyLens.
+
+IITA
 * Ventajas y desventajas.
 
-* Velocidad de recibimiento y envió de datos indexados.
-
+IITA
 * Ordenar la wiki del GitHub.
 
+IITA
 * Enfocar las funciones a los trabajos que haríamos en la WRO.
 
-* Trabajar el reconocimiento de objetos mediante la tarjeta microSD, que puede incluir hasta 1000 de fotos para detectar algún objeto de forma correcta.
-
-* Investigar sobre el consumo de energia de esta camara. Si se puede apagar las luces del frente o apagar la pantalla para ahorrar energia.
-
+IITA
 * Apartado explicando con nuestras propias palabras en que nos ayudarían en las competiciones generales de robótica.
 
+IITA
 * Comparación frente a las otras visiones artificiales como OpenCV o Yolo.
+
+CASA
+* Trabajar el reconocimiento de objetos mediante la tarjeta microSD, que puede incluir hasta 1000 de fotos para detectar algún objeto de forma correcta.

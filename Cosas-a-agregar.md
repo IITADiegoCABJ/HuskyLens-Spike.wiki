@@ -25,23 +25,25 @@ class HuskyLensCamera:
 
 ## Explicación 
 
-. `self.reads_per_ms = 10` - **Puedes cambiar este valor para intentar que sea mucho más inmediato la detección, pero esto puede afectar los FPS.**
+* `self.reads_per_ms = 10` - **Puedes cambiar este valor para intentar que sea mucho más inmediato la detección, pero esto puede afectar los FPS.**
 
-. `baudrate = 9600` - **Existen otras opciones como la de 115000 o 1000000, pero esto puede tener un par de problemas.**
+* `baudrate = 9600` - **Existen otras opciones como la de 115000 o 1000000, pero esto puede tener un par de problemas.**
 
 ### Clasificación Baudrate
 
-* **9600**
-  
-  Resulta ser una velocidad de 9600 bits por segundo, que es la opción más lenta a comparación de las otras, de lo que investigue profesionales no recomiendan utilizarla para el reconocimiento de objetos, etc.
+* `9600` - **Resulta ser una velocidad de 9600 bits por segundo, que es la opción más lenta a comparación de las otras, de lo que investigue profesionales no recomiendan utilizarla para el reconocimiento de objetos, etc.**
 
-* **115200**
-  
-  Velocidad de 115200 bits por segundo, es una de la más equilibradas, ya que permite un rendimiento eficiente en la detección de objetos.
+* `115200` - **Velocidad de 115200 bits por segundo, es una de la más equilibradas, ya que permite un rendimiento eficiente en la detección de objetos.**
 
-* **1000000**
-  
-  Es una de la más rápidas porque tiene una velocidad de 1000000 (1mbps), permite enviar una gran cantidad de datos a alta velocidad, pero puede tener ciertos problemas a la hora de recibir los datos.
+* `1000000` - **Es una de la más rápidas porque tiene una velocidad de 1000000 (1mbps), permite enviar una gran cantidad de datos a alta velocidad, pero puede tener ciertos problemas a la hora de recibir los datos.**
+
+### Problemas con esto
+Para poder cambiar los baudrates por segundo debemos configurar propiamente toda la configuración de la HuskyLens. No basta con modificar los parametros sino hay que cambiar todo el protocolo para poder hacerlo funcionar. 
+            
+        **Nuevo Protocolo:**
+
+
+
 
 
 
